@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 
     <!-- Google Font: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet"/>
 
     <style>
         * {
@@ -27,38 +27,42 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at 20% 30%, #0a0e1a, #020409);
+            background: #0a0a0f;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             padding: 2rem 1rem;
             color: #eef2ff;
-        }
-
-        .glass {
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 2.5rem;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            background-image: 
+                radial-gradient(ellipse at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.03) 0%, transparent 70%);
         }
 
         .container {
             max-width: 1100px;
             width: 100%;
-            padding: 2.5rem 2rem;
-            transition: all 0.3s ease;
         }
 
-        /* Header */
+        /* ========== GLASS CARD ========== */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 2rem;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* ========== HEADER ========== */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 1rem;
-            margin-bottom: 2.5rem;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
         }
 
         .logo {
@@ -67,17 +71,22 @@
             gap: 0.75rem;
         }
 
-        .logo i {
-            font-size: 2.4rem;
-            background: linear-gradient(135deg, #a78bfa, #6366f1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
         }
 
         .logo h1 {
-            font-weight: 700;
-            font-size: 2rem;
+            font-weight: 800;
+            font-size: 1.6rem;
             letter-spacing: -0.5px;
             background: linear-gradient(to right, #eef2ff, #c7d2fe);
             -webkit-background-clip: text;
@@ -86,87 +95,93 @@
         }
 
         .badge {
-            background: rgba(99, 102, 241, 0.2);
-            padding: 0.4rem 1rem;
+            background: rgba(99, 102, 241, 0.15);
+            padding: 0.4rem 1.2rem;
             border-radius: 60px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            color: #a5b4fc;
-            letter-spacing: 0.3px;
-        }
-
-        /* Upload Card */
-        .upload-card {
-            padding: 2rem 2rem 2.2rem;
-            margin-bottom: 3rem;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 2rem;
-            border: 1px solid rgba(255, 255, 255, 0.04);
-        }
-
-        .upload-card h2 {
+            font-size: 0.75rem;
             font-weight: 600;
-            font-size: 1.3rem;
-            margin-bottom: 0.3rem;
+            border: 1px solid rgba(99, 102, 241, 0.15);
+            color: #a5b4fc;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* ========== UPLOAD SECTION ========== */
+        .upload-section {
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        .upload-header {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.8rem;
+            margin-bottom: 0.3rem;
         }
 
-        .upload-card h2 i {
+        .upload-header i {
             color: #818cf8;
+            font-size: 1.4rem;
         }
 
-        .sub {
+        .upload-header h2 {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .sub-text {
             color: #94a3b8;
             font-size: 0.9rem;
             margin-bottom: 1.8rem;
+            margin-left: 2.2rem;
         }
 
-        .form-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.2rem;
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
             margin-bottom: 1.5rem;
         }
 
-        .form-group input {
-            flex: 1 1 200px;
+        @media (max-width: 640px) {
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .upload-grid input {
             padding: 0.9rem 1.2rem;
             background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
             color: #f1f5f9;
             font-size: 0.95rem;
             transition: 0.25s;
             outline: none;
             font-family: 'Inter', sans-serif;
+            width: 100%;
         }
 
-        .form-group input::placeholder {
+        .upload-grid input::placeholder {
             color: #64748b;
         }
 
-        .form-group input:focus {
+        .upload-grid input:focus {
             border-color: #818cf8;
-            background: rgba(255, 255, 255, 0.07);
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
         }
 
-        .password-wrapper {
+        .password-wrap {
             position: relative;
-            flex: 1 1 200px;
         }
 
-        .password-wrapper input {
-            width: 100%;
+        .password-wrap input {
             padding-right: 3rem;
         }
 
-        .password-wrapper .toggle-pw {
+        .password-wrap .toggle-pw {
             position: absolute;
-            right: 1.2rem;
+            right: 1rem;
             top: 50%;
             transform: translateY(-50%);
             color: #64748b;
@@ -177,41 +192,39 @@
             font-size: 1rem;
         }
 
-        .password-wrapper .toggle-pw:hover {
+        .password-wrap .toggle-pw:hover {
             color: #c7d2fe;
         }
 
         .upload-actions {
             display: flex;
+            gap: 0.8rem;
             flex-wrap: wrap;
-            gap: 1rem;
-            align-items: center;
-            margin-top: 0.5rem;
         }
 
         .btn {
             padding: 0.9rem 2rem;
             border: none;
-            border-radius: 60px;
+            border-radius: 12px;
             font-weight: 600;
             font-size: 0.95rem;
             display: inline-flex;
             align-items: center;
             gap: 0.6rem;
             cursor: pointer;
-            transition: 0.25s;
+            transition: all 0.25s;
             font-family: 'Inter', sans-serif;
         }
 
         .btn-primary {
             background: linear-gradient(135deg, #6366f1, #8b5cf6);
             color: #fff;
-            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.25);
         }
 
         .btn-primary:hover {
-            transform: scale(1.02);
-            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.4);
         }
 
         .btn-primary:disabled {
@@ -222,25 +235,25 @@
         }
 
         .btn-outline {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             color: #e2e8f0;
         }
 
         .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
         }
 
         .btn-success {
             background: linear-gradient(135deg, #10b981, #059669);
             color: #fff;
-            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.2);
         }
 
         .btn-success:hover {
-            transform: scale(1.02);
-            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(16, 185, 129, 0.35);
         }
 
         .btn-danger {
@@ -249,7 +262,7 @@
         }
 
         .btn-danger:hover {
-            transform: scale(1.02);
+            transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
         }
 
@@ -258,34 +271,45 @@
             font-size: 0.8rem;
         }
 
-        /* File List */
+        .btn-xs {
+            padding: 0.35rem 0.8rem;
+            font-size: 0.7rem;
+            border-radius: 8px;
+        }
+
+        /* ========== FILE LIST ========== */
+        .file-list-section {
+            padding: 0 2rem 2rem;
+        }
+
         .file-list-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin: 2.5rem 0 1.5rem;
+            margin-bottom: 1.2rem;
         }
 
         .file-list-header h3 {
             font-weight: 600;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             display: flex;
             align-items: center;
             gap: 0.6rem;
         }
 
-        .file-list-header h3 span {
-            background: rgba(99, 102, 241, 0.2);
+        .file-count {
+            background: rgba(99, 102, 241, 0.15);
             padding: 0.1rem 0.7rem;
             border-radius: 60px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: #a5b4fc;
+            font-weight: 600;
         }
 
         .file-grid {
             display: flex;
             flex-direction: column;
-            gap: 0.8rem;
+            gap: 0.6rem;
         }
 
         .file-item {
@@ -293,17 +317,18 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 1rem;
-            padding: 1.2rem 1.8rem;
+            gap: 0.8rem;
+            padding: 1rem 1.5rem;
             background: rgba(255, 255, 255, 0.02);
-            border-radius: 1.5rem;
+            border-radius: 14px;
             border: 1px solid rgba(255, 255, 255, 0.04);
-            transition: 0.2s;
+            transition: all 0.2s;
         }
 
         .file-item:hover {
             background: rgba(255, 255, 255, 0.04);
             border-color: rgba(255, 255, 255, 0.08);
+            transform: translateX(4px);
         }
 
         .file-info {
@@ -317,46 +342,61 @@
         .file-icon {
             width: 40px;
             height: 40px;
-            border-radius: 12px;
-            background: rgba(99, 102, 241, 0.15);
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.12);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #818cf8;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
+            flex-shrink: 0;
         }
 
         .file-name {
             font-weight: 500;
+            font-size: 0.95rem;
             word-break: break-word;
         }
 
         .file-meta {
-            color: #94a3b8;
-            font-size: 0.8rem;
+            color: #64748b;
+            font-size: 0.75rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
             flex-wrap: wrap;
+            margin-top: 2px;
         }
 
         .file-meta i {
-            font-size: 0.7rem;
+            font-size: 0.6rem;
+        }
+
+        .protected-badge {
+            color: #fbbf24;
+            font-size: 0.65rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(251, 191, 36, 0.08);
+            padding: 0.15rem 0.6rem;
+            border-radius: 40px;
+            border: 1px solid rgba(251, 191, 36, 0.08);
         }
 
         .file-actions {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.4rem;
             flex-wrap: wrap;
         }
 
-        .link-copy {
+        .link-btn {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 40px;
-            padding: 0.3rem 0.8rem;
-            font-size: 0.75rem;
+            border-radius: 8px;
+            padding: 0.3rem 0.7rem;
+            font-size: 0.7rem;
             color: #94a3b8;
             display: flex;
             align-items: center;
@@ -366,25 +406,9 @@
             font-family: 'Inter', sans-serif;
         }
 
-        .link-copy:hover {
+        .link-btn:hover {
             background: rgba(255, 255, 255, 0.08);
             color: #e2e8f0;
-        }
-
-        .link-copy i {
-            font-size: 0.7rem;
-        }
-
-        .password-protected {
-            color: #fbbf24;
-            font-size: 0.7rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            background: rgba(251, 191, 36, 0.1);
-            padding: 0.2rem 0.7rem;
-            border-radius: 40px;
-            border: 1px solid rgba(251, 191, 36, 0.1);
         }
 
         .empty-state {
@@ -394,18 +418,22 @@
         }
 
         .empty-state i {
-            font-size: 3rem;
+            font-size: 2.5rem;
             margin-bottom: 1rem;
-            opacity: 0.3;
+            opacity: 0.2;
         }
 
-        /* Password Modal */
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* ========== MODAL ========== */
         .modal-overlay {
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             display: none;
             justify-content: center;
             align-items: center;
@@ -418,18 +446,18 @@
         }
 
         .modal-box {
-            background: #111827;
+            background: #14161f;
             padding: 2.5rem 2rem;
-            border-radius: 2rem;
-            max-width: 420px;
+            border-radius: 1.5rem;
+            max-width: 400px;
             width: 100%;
             border: 1px solid rgba(255, 255, 255, 0.06);
             box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
         }
 
         .modal-box h3 {
-            font-weight: 600;
-            font-size: 1.3rem;
+            font-weight: 700;
+            font-size: 1.2rem;
             margin-bottom: 0.3rem;
             display: flex;
             align-items: center;
@@ -438,27 +466,27 @@
 
         .modal-box p {
             color: #94a3b8;
-            font-size: 0.9rem;
-            margin-bottom: 1.8rem;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
         }
 
         .modal-box input {
             width: 100%;
             padding: 0.9rem 1.2rem;
             background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
             color: #f1f5f9;
             font-size: 0.95rem;
             outline: none;
-            margin-bottom: 1.2rem;
+            margin-bottom: 1rem;
             font-family: 'Inter', sans-serif;
         }
 
         .modal-box input:focus {
             border-color: #818cf8;
-            background: rgba(255, 255, 255, 0.07);
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
         }
 
         .modal-actions {
@@ -471,15 +499,16 @@
             justify-content: center;
         }
 
+        /* ========== TOAST ========== */
         .toast {
             position: fixed;
             bottom: 2rem;
             left: 50%;
-            transform: translateX(-50%);
-            background: #1e293b;
+            transform: translateX(-50%) translateY(20px);
+            background: #1a1d2b;
             backdrop-filter: blur(16px);
-            padding: 0.8rem 2rem;
-            border-radius: 60px;
+            padding: 0.8rem 1.8rem;
+            border-radius: 14px;
             border: 1px solid rgba(255, 255, 255, 0.06);
             color: #e2e8f0;
             font-size: 0.9rem;
@@ -488,21 +517,26 @@
             display: none;
             align-items: center;
             gap: 0.8rem;
+            opacity: 0;
+            transition: all 0.3s ease;
         }
 
         .toast.show {
             display: flex;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         .toast i {
             color: #34d399;
+            font-size: 1.1rem;
         }
 
         .spinner {
             display: inline-block;
             width: 18px;
             height: 18px;
-            border: 2px solid rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.15);
             border-top-color: #fff;
             border-radius: 50%;
             animation: spin 0.7s linear infinite;
@@ -513,73 +547,82 @@
         }
 
         @media (max-width: 640px) {
-            .container { padding: 1.2rem; }
-            .upload-card { padding: 1.5rem; }
-            .file-item { padding: 1rem 1.2rem; }
-            .btn { padding: 0.7rem 1.4rem; font-size: 0.85rem; }
+            .header { padding: 1rem 1.2rem; }
+            .upload-section { padding: 1.2rem; }
+            .file-list-section { padding: 0 1.2rem 1.2rem; }
+            .file-item { padding: 0.8rem 1rem; }
+            .logo h1 { font-size: 1.2rem; }
+            .logo-icon { width: 36px; height: 36px; font-size: 1rem; }
+            .btn { padding: 0.7rem 1.2rem; font-size: 0.85rem; }
         }
     </style>
 </head>
 <body>
-    <div class="container glass">
-        <!-- Header -->
-        <div class="header">
-            <div class="logo">
-                <i class="fas fa-cloud-upload-alt"></i>
-                <h1>Jesse Files</h1>
+    <div class="container">
+        <!-- ====== HEADER ====== -->
+        <div class="glass">
+            <div class="header">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h1>Jesse Files</h1>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-shield-alt" style="margin-right:6px;"></i> Open Share
+                </div>
             </div>
-            <div class="badge">
-                <i class="fas fa-shield-alt" style="margin-right:6px;"></i> Open · Share
-            </div>
-        </div>
 
-        <!-- Upload Card -->
-        <div class="upload-card">
-            <h2><i class="fas fa-upload"></i> Upload a file</h2>
-            <p class="sub">Give it a name, optional password, then upload to Cloudinary.</p>
+            <!-- ====== UPLOAD ====== -->
+            <div class="upload-section">
+                <div class="upload-header">
+                    <i class="fas fa-upload"></i>
+                    <h2>Upload a file</h2>
+                </div>
+                <p class="sub-text">Name it, optionally protect it with a password.</p>
 
-            <div class="form-group">
-                <input type="text" id="fileName" placeholder="File name (e.g. Project.zip)" />
-                <div class="password-wrapper">
-                    <input type="text" id="filePassword" placeholder="Password (optional)" />
-                    <button class="toggle-pw" id="togglePw" type="button" aria-label="Toggle password visibility">
-                        <i class="fas fa-eye"></i>
+                <div class="upload-grid">
+                    <input type="text" id="fileName" placeholder="File name (e.g. Project.zip)" />
+                    <div class="password-wrap">
+                        <input type="text" id="filePassword" placeholder="Password (optional)" />
+                        <button class="toggle-pw" id="togglePw" type="button">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="upload-actions">
+                    <button class="btn btn-primary" id="uploadBtn">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload
+                    </button>
+                    <button class="btn btn-outline" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
                     </button>
                 </div>
             </div>
 
-            <div class="upload-actions">
-                <button class="btn btn-primary" id="uploadBtn">
-                    <i class="fas fa-cloud-upload-alt"></i> Upload
-                </button>
-                <button class="btn btn-outline" id="refreshBtn">
-                    <i class="fas fa-sync-alt"></i> Refresh
-                </button>
-            </div>
-        </div>
+            <!-- ====== FILE LIST ====== -->
+            <div class="file-list-section">
+                <div class="file-list-header">
+                    <h3>
+                        <i class="fas fa-folder-open"></i> Your Files
+                        <span class="file-count" id="fileCount">0</span>
+                    </h3>
+                </div>
 
-        <!-- File List -->
-        <div class="file-list-header">
-            <h3>
-                <i class="fas fa-folder-open"></i> Your files
-                <span id="fileCount">0</span>
-            </h3>
-        </div>
-
-        <div id="fileList" class="file-grid">
-            <!-- Rendered by JS -->
-            <div class="empty-state">
-                <i class="fas fa-inbox"></i>
-                <p>No files uploaded yet.</p>
+                <div id="fileList" class="file-grid">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No files uploaded yet.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Password Modal -->
+    <!-- ====== PASSWORD MODAL ====== -->
     <div class="modal-overlay" id="passwordModal">
         <div class="modal-box">
-            <h3><i class="fas fa-lock"></i> Enter password</h3>
-            <p>This file is password-protected. Please enter the password to download.</p>
+            <h3><i class="fas fa-lock" style="color:#fbbf24;"></i> Enter Password</h3>
+            <p>This file is password-protected. Enter the password to download.</p>
             <input type="password" id="modalPassword" placeholder="Password" />
             <div class="modal-actions">
                 <button class="btn btn-outline" id="modalCancel">Cancel</button>
@@ -588,36 +631,37 @@
         </div>
     </div>
 
-    <!-- Toast -->
+    <!-- ====== TOAST ====== -->
     <div class="toast" id="toast">
         <i class="fas fa-check-circle"></i>
         <span id="toastMsg">Done!</span>
     </div>
 
     <script>
-        // ========== 🔥 FIREBASE + CLOUDINARY CONFIG (EDIT HERE) ==========
-const firebaseConfig = {
-  apiKey: "AIzaSyBPDrOLkzM7umpTzF0bZxtv1--7p4y3vPo",
-  authDomain: "jesse-files.firebaseapp.com",
-  projectId: "jesse-files",
-  storageBucket: "jesse-files.firebasestorage.app",
-  messagingSenderId: "582304515596",
-  appId: "1:582304515596:web:f4c9c388ebe63430991029",
-  measurementId: "G-7994PE0JV1"
-};
+        // ============================================================
+        // 🔥 YOUR CONFIGURATIONS
+        // ============================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBPDrOLkzM7umpTzF0bZxtv1--7p4y3vPo",
+            authDomain: "jesse-files.firebaseapp.com",
+            projectId: "jesse-files",
+            storageBucket: "jesse-files.firebasestorage.app",
+            messagingSenderId: "582304515596",
+            appId: "1:582304515596:web:f4c9c388ebe63430991029",
+            measurementId: "G-7994PE0JV1"
+        };
 
         const cloudinaryConfig = {
             cloudName: "dsyr5ejvh",
-            uploadPreset: "Jesse-Files" // unsigned upload preset
+            uploadPreset: "Jesse-Files"
         };
-        // ================================================================
+        // ============================================================
 
-        // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
         const filesRef = db.ref('files');
 
-        // DOM refs
+        // DOM
         const fileList = document.getElementById('fileList');
         const fileNameInput = document.getElementById('fileName');
         const filePasswordInput = document.getElementById('filePassword');
@@ -632,9 +676,9 @@ const firebaseConfig = {
         const toastMsg = document.getElementById('toastMsg');
         const fileCount = document.getElementById('fileCount');
 
-        let pendingDownload = null; // holds { url, password? } for modal
+        let pendingDownload = null;
 
-        // ========== TOAST ==========
+        // ===== TOAST =====
         let toastTimer;
 
         function showToast(msg, icon = 'fa-check-circle') {
@@ -642,17 +686,46 @@ const firebaseConfig = {
             toastMsg.textContent = msg;
             toast.querySelector('i').className = 'fas ' + icon;
             toast.classList.add('show');
-            toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
         }
 
-        // ========== TOGGLE PASSWORD VISIBILITY ==========
+        // ===== TOGGLE PASSWORD =====
         togglePw.addEventListener('click', () => {
-            const type = filePasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
-            filePasswordInput.setAttribute('type', type);
+            const type = filePasswordInput.type === 'password' ? 'text' : 'password';
+            filePasswordInput.type = type;
             togglePw.querySelector('i').className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
         });
 
-        // ========== RENDER FILES ==========
+        // ===== FORCE DOWNLOAD =====
+        function forceDownload(url, fileName) {
+            // Use fetch to get the file as a blob, then download it
+            fetch(url)
+                .then(res => {
+                    if (!res.ok) throw new Error('Download failed');
+                    return res.blob();
+                })
+                .then(blob => {
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = fileName || 'download';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(link.href);
+                    showToast('Download started!', 'fa-download');
+                })
+                .catch(err => {
+                    console.error(err);
+                    showToast('Download failed. Try again.', 'fa-exclamation-triangle');
+                });
+        }
+
+        function getDownloadUrl(publicId) {
+            // Use fl_attachment for zip files
+            return `https://res.cloudinary.com/${cloudinaryConfig.cloudName}/raw/upload/fl_attachment/${publicId}`;
+        }
+
+        // ===== RENDER FILES =====
         function renderFiles(snapshot) {
             const data = snapshot.val();
             if (!data) {
@@ -678,7 +751,6 @@ const firebaseConfig = {
                              f.name?.toLowerCase().includes('png') || f.name?.toLowerCase().includes('jpg') ? 'fa-file-image' :
                              'fa-file';
 
-                const fileUrl = f.url || '#';
                 const directLink = `${window.location.origin}${window.location.pathname}?ref=${key}`;
 
                 html += `
@@ -689,18 +761,22 @@ const firebaseConfig = {
                                 <div class="file-name">${escapeHtml(f.name || 'Unnamed')}</div>
                                 <div class="file-meta">
                                     ${formatDate(f.timestamp)}
-                                    ${isProtected ? `<span class="password-protected"><i class="fas fa-lock"></i> Protected</span>` : ''}
+                                    ${isProtected ? `<span class="protected-badge"><i class="fas fa-lock"></i> Protected</span>` : ''}
                                 </div>
                             </div>
                         </div>
                         <div class="file-actions">
-                            <button class="btn btn-success btn-sm download-btn" data-key="${key}" data-url="${fileUrl}" data-pw="${f.password || ''}">
+                            <button class="btn btn-success btn-sm download-btn" 
+                                    data-key="${key}" 
+                                    data-public="${f.publicId || ''}" 
+                                    data-name="${f.name || 'download'}" 
+                                    data-pw="${f.password || ''}">
                                 <i class="fas fa-download"></i> Download
                             </button>
-                            <button class="link-copy" data-link="${directLink}">
+                            <button class="link-btn" data-link="${directLink}">
                                 <i class="fas fa-link"></i> Link
                             </button>
-                            <button class="btn btn-danger btn-sm delete-btn" data-key="${key}" style="padding:0.4rem 0.8rem; font-size:0.7rem;">
+                            <button class="btn btn-danger btn-xs delete-btn" data-key="${key}">
                                 <i class="fas fa-trash-alt"></i>
                             </button>
                         </div>
@@ -710,49 +786,50 @@ const firebaseConfig = {
 
             fileList.innerHTML = html;
 
-            // Attach download events
+            // Download
             document.querySelectorAll('.download-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    const key = btn.dataset.key;
-                    const url = btn.dataset.url;
-                    const pw = btn.dataset.pw;
-                    handleDownload(key, url, pw);
+                btn.addEventListener('click', () => {
+                    handleDownload(
+                        btn.dataset.key,
+                        btn.dataset.public,
+                        btn.dataset.name,
+                        btn.dataset.pw
+                    );
                 });
             });
 
-            // Attach copy link events
-            document.querySelectorAll('.link-copy').forEach(el => {
+            // Copy link
+            document.querySelectorAll('.link-btn').forEach(el => {
                 el.addEventListener('click', () => {
                     const link = el.dataset.link;
-                    navigator.clipboard.writeText(link).then(() => {
-                        showToast('Link copied to clipboard!', 'fa-link');
-                    }).catch(() => {
-                        // fallback
-                        const textarea = document.createElement('textarea');
-                        textarea.value = link;
-                        document.body.appendChild(textarea);
-                        textarea.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(textarea);
-                        showToast('Link copied!', 'fa-link');
-                    });
+                    navigator.clipboard.writeText(link)
+                        .then(() => showToast('Link copied!', 'fa-link'))
+                        .catch(() => {
+                            const ta = document.createElement('textarea');
+                            ta.value = link;
+                            document.body.appendChild(ta);
+                            ta.select();
+                            document.execCommand('copy');
+                            document.body.removeChild(ta);
+                            showToast('Link copied!', 'fa-link');
+                        });
                 });
             });
 
-            // Attach delete events
+            // Delete
             document.querySelectorAll('.delete-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const key = btn.dataset.key;
-                    if (confirm('Delete this file permanently?')) {
+                    if (confirm('Delete this file?')) {
                         filesRef.child(key).remove()
                             .then(() => showToast('File deleted.', 'fa-trash-alt'))
-                            .catch(err => showToast('Error deleting: ' + err.message, 'fa-exclamation-triangle'));
+                            .catch(err => showToast('Error: ' + err.message, 'fa-exclamation-triangle'));
                     }
                 });
             });
         }
 
-        // ========== HELPERS ==========
+        // ===== HELPERS =====
         function escapeHtml(text) {
             const div = document.createElement('div');
             div.textContent = text;
@@ -765,27 +842,26 @@ const firebaseConfig = {
             return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         }
 
-        // ========== HANDLE DOWNLOAD ==========
-        function handleDownload(key, url, password) {
-            if (!url || url === '#') {
-                showToast('Invalid file URL.', 'fa-exclamation-triangle');
+        // ===== HANDLE DOWNLOAD =====
+        function handleDownload(key, publicId, fileName, password) {
+            if (!publicId) {
+                showToast('File not found.', 'fa-exclamation-triangle');
                 return;
             }
 
+            const downloadUrl = getDownloadUrl(publicId);
+
             if (password && password.length > 0) {
-                // Show password modal
-                pendingDownload = { key, url, password };
+                pendingDownload = { key, url: downloadUrl, password, fileName };
                 modalPassword.value = '';
                 modal.classList.add('active');
                 modalPassword.focus();
             } else {
-                // No password → direct download
-                window.open(url, '_blank');
-                showToast('Download started!', 'fa-download');
+                forceDownload(downloadUrl, fileName);
             }
         }
 
-        // ========== MODAL EVENTS ==========
+        // ===== MODAL =====
         function closeModal() {
             modal.classList.remove('active');
             pendingDownload = null;
@@ -800,8 +876,7 @@ const firebaseConfig = {
             if (!pendingDownload) return;
             const entered = modalPassword.value.trim();
             if (entered === pendingDownload.password) {
-                window.open(pendingDownload.url, '_blank');
-                showToast('Download started!', 'fa-download');
+                forceDownload(pendingDownload.url, pendingDownload.fileName);
                 closeModal();
             } else {
                 showToast('Wrong password!', 'fa-exclamation-triangle');
@@ -815,16 +890,18 @@ const firebaseConfig = {
             if (e.key === 'Escape') closeModal();
         });
 
-        // ========== UPLOAD ==========
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ===== UPLOAD =====
         uploadBtn.addEventListener('click', () => {
             const name = fileNameInput.value.trim() || 'file.zip';
             const password = filePasswordInput.value.trim() || '';
 
-            // Disable button & show spinner
             uploadBtn.disabled = true;
             uploadBtn.innerHTML = `<span class="spinner"></span> Uploading...`;
 
-            // 1. Open Cloudinary upload widget
             const widget = cloudinary.createUploadWidget(
                 {
                     cloudName: cloudinaryConfig.cloudName,
@@ -834,8 +911,8 @@ const firebaseConfig = {
                     folder: 'jesse_files',
                     styles: {
                         palette: {
-                            window: '#0a0e1a',
-                            windowBorder: '#1e293b',
+                            window: '#0a0a0f',
+                            windowBorder: '#1a1d2b',
                             tabIcon: '#818cf8',
                             menuIcons: '#818cf8',
                             textDark: '#eef2ff',
@@ -846,7 +923,7 @@ const firebaseConfig = {
                             error: '#f87171',
                             inProgress: '#a78bfa',
                             complete: '#34d399',
-                            sourceBg: '#111827'
+                            sourceBg: '#14161f'
                         }
                     }
                 },
@@ -862,31 +939,24 @@ const firebaseConfig = {
                         const fileUrl = result.info.secure_url;
                         const publicId = result.info.public_id;
 
-                        // 2. Save to Firebase
-                        const newFile = {
+                        filesRef.push({
                             name: name,
                             url: fileUrl,
                             publicId: publicId,
                             password: password,
                             timestamp: Date.now()
-                        };
-
-                        filesRef.push(newFile)
-                            .then(() => {
-                                showToast('File uploaded successfully!', 'fa-check-circle');
-                                fileNameInput.value = '';
-                                filePasswordInput.value = '';
-                                // Refresh list
-                                filesRef.once('value', renderFiles);
-                            })
-                            .catch((err) => {
-                                showToast('Firebase error: ' + err.message, 'fa-exclamation-triangle');
-                            })
-                            .finally(() => {
-                                resetUploadBtn();
-                            });
+                        })
+                        .then(() => {
+                            showToast('Uploaded successfully!', 'fa-check-circle');
+                            fileNameInput.value = '';
+                            filePasswordInput.value = '';
+                            filesRef.once('value', renderFiles);
+                        })
+                        .catch((err) => {
+                            showToast('Firebase error: ' + err.message, 'fa-exclamation-triangle');
+                        })
+                        .finally(resetUploadBtn);
                     } else {
-                        // User closed widget or other events
                         resetUploadBtn();
                     }
                 }
@@ -900,54 +970,37 @@ const firebaseConfig = {
             uploadBtn.innerHTML = `<i class="fas fa-cloud-upload-alt"></i> Upload`;
         }
 
-        // ========== REFRESH ==========
+        // ===== REFRESH =====
         refreshBtn.addEventListener('click', () => {
             filesRef.once('value', renderFiles);
             showToast('Refreshed!', 'fa-sync-alt');
         });
 
-        // ========== DEEP LINKING (ref=...) ==========
+        // ===== DEEP LINK =====
         function handleDeepLink() {
             const params = new URLSearchParams(window.location.search);
             const ref = params.get('ref');
             if (ref) {
-                // Try to find the file and auto-download?
                 filesRef.child(ref).once('value', (snap) => {
                     const data = snap.val();
-                    if (data) {
-                        const url = data.url;
-                        const pw = data.password || '';
-                        if (url) {
-                            // Slight delay so page loads
-                            setTimeout(() => handleDownload(ref, url, pw), 500);
-                        }
+                    if (data && data.publicId) {
+                        setTimeout(() => {
+                            handleDownload(ref, data.publicId, data.name, data.password || '');
+                        }, 500);
                     } else {
-                        showToast('File not found for this link.', 'fa-exclamation-triangle');
+                        showToast('File not found.', 'fa-exclamation-triangle');
                     }
                 });
             }
         }
 
-        // ========== INIT ==========
+        // ===== INIT =====
         filesRef.on('value', renderFiles);
-        // Also load once to ensure initial data
         filesRef.once('value', renderFiles);
+        setTimeout(handleDeepLink, 600);
+        window.addEventListener('popstate', handleDeepLink);
 
-        // Deep link check after initial load
-        setTimeout(handleDeepLink, 800);
-
-        // Handle manual deep link on popstate (for back/forward)
-        window.addEventListener('popstate', () => {
-            handleDeepLink();
-        });
-
-        // ========== KEYBOARD SHORTCUT: Escape to close modal ==========
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-        });
-
-        console.log('🚀 Jesse Files ready.');
-        console.log('ℹ️  Make sure to set your Firebase & Cloudinary config in the script.');
+        console.log('🚀 Jesse Files ready!');
     </script>
 </body>
 </html>
